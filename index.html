@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ed">
+  <meta name="description" content="Developer portfolio featuring a sample library migration simulation and RenewalKit, a software license and subscription tracker.">
+  <title>Developer Portfolio | Holdmeto29-cyber</title>
+  <link rel="stylesheet" href="./portfolio.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="./index.html">Holdmeto29-cyber</a>
+      <nav aria-label="Portfolio">
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/Holdmeto29-cyber">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="portfolio-title">
+      <h1 id="portfolio-title">I build tools for music software and studio workflows.</h1>
+      <p>My projects focus on organizing sample libraries, reviewing changes, and keeping track of software subscriptions.</p>
+    </section>
+
+    <div class="projects" id="work">
+      <article class="featured-project" aria-labelledby="audio-title">
+        <div class="featured-copy">
+          <p class="project-type">Interactive simulation</p>
+          <h2 id="audio-title">Audio Library Migration Assistant</h2>
+          <p>Review recorded library locations after a drive change, choose a candidate path, and add the proposed change to a preview.</p>
+          <p class="scope-note">The demo uses six fictional Kontakt and Ample Sound records with predefined candidate paths. It runs in the browser without scanning disks, applying changes, or repairing libraries.</p>
+          <a class="button button-primary" href="./audio-library-demo.html">Try the simulation <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="project-visual">
+          <img src="./audio-library-desktop.png" width="1440" height="1033" alt="Migration dashboard with a fictional library inventory and a detail panel comparing recorded and proposed locations.">
+        </figure>
+      </article>
+
+      <article class="secondary-project" aria-labelledby="renewal-title">
+        <div>
+          <h2 id="renewal-title">RenewalKit</h2>
+          <p>Track software licenses and subscriptions, review renewal dates and annual costs by currency, and export your records as CSV. Records stay in the browser.</p>
+        </div>
+        <div class="project-links">
+          <a class="button button-secondary" href="https://holdmeto29-cyber.github.io/renewalkit/">Live demo <span aria-hidden="true">↗</span></a>
+          <a class="button button-text" href="https://github.com/Holdmeto29-cyber/renewalkit">Source code <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <p>I work with macOS music production environments, from organizing sample libraries and maintaining software to automating repetitive setup checks. Those tasks inform the tools I build and the workflows I prototype.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Holdmeto29-cyber">Holdmeto29-cyber on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

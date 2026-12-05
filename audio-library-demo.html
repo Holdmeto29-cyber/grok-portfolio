@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121417">
+  <meta name="description" content="Review fictional audio library records and preview proposed locations in a browser-based migration simulation.">
+  <title>Audio Library Migration Assistant</title>
+  <link rel="stylesheet" href="./audio-library-demo.css">
+  <script src="./audio-library-demo.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="icon-brand" viewBox="0 0 24 24">
+      <path d="M3 12h2.5L8 6l3.8 12L15 8.5l2.4 3.5H21"/>
+    </symbol>
+    <symbol id="icon-catalog" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="5" height="16" rx="1.1"/><rect x="10" y="4" width="4" height="16" rx="1.1"/>
+      <path d="m17 5 3 1 1 13-3 .5L17 5ZM6 8h1m5 0h.1"/>
+    </symbol>
+    <symbol id="icon-matched" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.25"/><path d="m8.5 12 2.4 2.5 4.6-5"/>
+    </symbol>
+    <symbol id="icon-review" viewBox="0 0 24 24">
+      <path d="M10.4 5 3.6 17.3A1.4 1.4 0 0 0 4.8 19.4h14.4a1.4 1.4 0 0 0 1.2-2.1L13.6 5a1.8 1.8 0 0 0-3.2 0ZM12 9.5v4m0 3h.1"/>
+    </symbol>
+    <symbol id="icon-missing" viewBox="0 0 24 24">
+      <path d="M3.5 8a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V8Zm6.8 4.3 3.4 3.4m0-3.4-3.4 3.4"/>
+    </symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24">
+      <path d="M5 11a7.4 7.4 0 1 1 1.9 6M5 11V5m0 6h6"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.7" cy="10.7" r="6.2"/><path d="m15.2 15.2 4 4"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.25"/><path d="M12 11v5m0-8h.1"/>
+    </symbol>
+    <symbol id="icon-demo" viewBox="0 0 24 24">
+      <path d="m12 3.9 8.1 4.6v7L12 20.1l-8.1-4.6v-7L12 3.9Zm0 8.1 8.1-3.5M12 12 3.9 8.5M12 12v8.1"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./index.html" aria-label="Audio Library Migration Assistant portfolio">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-brand"/></svg></span>
+          <span class="brand-copy"><span class="brand-name">Audio Library</span><span class="brand-label">Migration Assistant</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Workspace">
+          <a class="nav-link" href="#overview">Overview</a>
+          <a class="nav-link" href="#inventory">Inventory</a>
+          <a class="nav-link" href="#preview">Change preview</a>
+        </nav>
+        <div class="topbar-actions">
+          <span class="simulation-badge"><svg class="icon" aria-hidden="true"><use href="#icon-demo"/></svg>Simulation</span>
+          <button class="button button-secondary" id="reset-demo" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>Reset demo</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content">
+      <section id="overview" aria-labelledby="overview-title">
+        <div class="page-intro">
+          <div class="page-intro-copy">
+            <h1 id="overview-title">Migration review</h1>
+            <p class="page-description">Review fictional library records, compare candidate locations, and preview proposed changes.</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid" role="group" aria-label="Inventory totals">
+          <article class="metric-card">
+            <header class="metric-heading">
+              <span class="metric-icon tone-violet"><svg class="icon" aria-hidden="true"><use href="#icon-catalog"/></svg></span>
+              <h2>Total libraries</h2>
+            </header>
+            <p class="metric-value" id="total-count">0</p>
+          </article>
+          <article class="metric-card">
+            <header class="metric-heading">
+              <span class="metric-icon tone-green"><svg class="icon" aria-hidden="true"><use href="#icon-matched"/></svg></span>
+              <h2>One candidate</h2>
+            </header>
+            <p class="metric-value" id="matched-count">0</p>
+          </article>
+          <article class="metric-card">
+            <header class="metric-heading">
+              <span class="metric-icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#icon-review"/></svg></span>
+              <h2>Multiple candidates</h2>
+            </header>
+            <p class="metric-value" id="review-count">0</p>
+          </article>
+          <article class="metric-card">
+            <header class="metric-heading">
+              <span class="metric-icon tone-red"><svg class="icon" aria-hidden="true"><use href="#icon-missing"/></svg></span>
+              <h2>No candidate</h2>
+            </header>
+            <p class="metric-value" id="missing-count">0</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel inventory-panel" id="inventory" aria-labelledby="inventory-title">
+          <header class="panel-heading"><h2 id="inventory-title">Library inventory</h2></header>
+          <div class="inventory-controls" role="group" aria-label="Inventory controls">
+            <label class="search-field">
+              <span class="sr-only">Search libraries or locations</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+              <input type="search" id="search-input" placeholder="Search libraries or locations…" autocomplete="off">
+            </label>
+            <div class="status-filters" id="status-filters" role="group" aria-label="Filter by status">
+              <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All libraries</button>
+              <button class="filter-button" type="button" data-filter="matched" aria-pressed="false">One candidate</button>
+              <button class="filter-button" type="button" data-filter="review" aria-pressed="false">Multiple candidates</button>
+              <button class="filter-button" type="button" data-filter="missing" aria-pressed="false">No candidate</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="library-table" aria-label="Audio libraries">
+              <thead>
+                <tr><th scope="col">Library</th><th scope="col">Status</th><th scope="col">Recorded location</th><th scope="col"><span class="sr-only">Action</span></th></tr>
+              </thead>
+              <tbody id="library-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="inventory-empty" hidden>No libraries match your search or status filter.</p>
+          <footer class="table-footer"><p id="result-count" role="status">0 libraries</p></footer>
+        </section>
+
+        <div class="detail-stack">
+          <section class="panel detail-panel" aria-labelledby="detail-title">
+            <header class="panel-heading"><h2 id="detail-title">Library details</h2></header>
+            <div class="selected-library" id="selected-library"></div>
+          </section>
+
+          <section class="panel preview-panel" id="preview" aria-labelledby="preview-title">
+            <header class="panel-heading">
+              <h2 id="preview-title">Change preview</h2>
+              <span class="preview-count" id="preview-count">0 queued</span>
+            </header>
+            <div class="preview-list" id="preview-list"></div>
+            <aside class="risk-note" aria-label="Review reminder">
+              <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+              <p><strong>Simulation only.</strong> These paths are fictional. Adding a location to the preview leaves all files and library records unchanged.</p>
+            </aside>
+          </section>
+        </div>
+      </div>
+
+      <noscript><p>Enable JavaScript to use the migration simulation.</p></noscript>
+    </main>
+  </div>
+  <div class="sr-only" id="announce" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
